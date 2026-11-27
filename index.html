@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#09090B] text-[#F3F1ED] antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOMNAL — Design System (Playfair Display &amp; Inter)</title>
+
+  <!-- Google Fonts: Playfair Display & Inter (Primary 2-Font System) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            elevated: '#111114',
+            card: '#17171C',
+            hairline: '#242429',
+            porcelain: '#F3F1ED',
+            secondary: '#A19E98',
+            muted: '#6B6863',
+            blossom: '#FF4D79',
+            alleycyan: '#38BDF8',
+            figma: '#9747FF',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #09090B;
+      color: #F3F1ED;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: #FF4D79;
+      color: #09090B;
+    }
+
+    /* Subtle Figma Canvas Dot Grid */
+    .ds-canvas {
+      background-color: #09090B;
+      background-image: radial-gradient(rgba(243, 241, 237, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Figma Component Bounding Frame */
+    .figma-box {
+      border: 1px dashed rgba(151, 71, 255, 0.55);
+      background: rgba(17, 17, 20, 0.78);
+      border-radius: 6px;
+    }
+
+    /* Inline Expanding Photo Aperture (Component 15) */
+    .aperture-img {
+      display: inline-flex;
+      vertical-align: middle;
+      width: 0px;
+      height: 44px;
+      margin: 0;
+      opacity: 0;
+      overflow: hidden;
+      border-radius: 2px;
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  margin 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.3s ease;
+    }
+    .aperture-row:hover .aperture-img,
+    .aperture-row.is-active .aperture-img {
+      width: 88px;
+      margin: 0 12px;
+      opacity: 1;
+    }
+
+    /* Rotary Dial Mini Animation */
+    #ds-dial-ring {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ds-node-label {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: rgba(243, 241, 237, 0.2); }
+    ::-webkit-scrollbar-thumb:hover { background: #FF4D79; }
+  </style>
+</head>
+<body class="ds-canvas min-h-screen text-[#F3F1ED]">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY DESIGN SYSTEM HEADER                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-[#09090B]/92 backdrop-blur-xl border-b border-[#242429] px-5 sm:px-10 lg:px-12 py-4">
+    <div class="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <span class="font-serif font-bold text-[22px] tracking-[0.04em] text-[#F3F1ED]">BOMNAL</span>
+        <span class="text-[#242429]">/</span>
+        <span class="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#FF4D79]">
+          Design System v1.0
+        </span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+        <a href="#sec-colors" class="px-3 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#FF4D79] hover:text-[#FF4D79] transition-colors">01 Colors</a>
+        <a href="#sec-type" class="px-3 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#FF4D79] hover:text-[#FF4D79] transition-colors">02 Typography</a>
+        <a href="#sec-grid" class="px-3 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#FF4D79] hover:text-[#FF4D79] transition-colors">03 Grid &amp; Space</a>
+        <a href="#sec-components" class="px-3 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#9747FF] hover:text-[#C49BFF] transition-colors">04 Components</a>
+        <a href="#sec-pages" class="px-3 py-1.5 rounded bg-[#FF4D79] text-[#09090B] font-semibold hover:bg-[#ff658b] transition-colors">05 Page System</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-12 py-14 space-y-24">
+
+    <!-- =================================================================== -->
+    <!-- HERO OVERVIEW                                                       -->
+    <!-- =================================================================== -->
+    <section class="border-b border-[#242429] pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111114] border border-[#242429] text-[11px] uppercase tracking-[0.16em] text-[#A19E98]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FF4D79]"></span>
+          Seoul Culture &amp; Architecture Editorial System
+        </div>
+        <h1 class="font-serif font-bold text-[46px] sm:text-[64px] leading-[1.02] tracking-[-0.02em] text-[#F3F1ED]">
+          BOMNAL <span class="italic font-normal text-[#FF4D79]">Design System</span>
+        </h1>
+        <p class="font-sans font-light text-[16px] leading-[1.7] text-[#A19E98] max-w-2xl">
+          Unified foundations, color tokens, typography scale, grid architecture, and interactive Figma components shared across the <strong class="text-[#F3F1ED] font-medium">Home Page</strong>, <strong class="text-[#F3F1ED] font-medium">Standard Article</strong>, and <strong class="text-[#F3F1ED] font-medium">Experimental Long-Read</strong>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 grid grid-cols-2 gap-3 text-[11px]">
+        <div class="p-4 bg-[#111114] border border-[#242429] rounded">
+          <div class="uppercase tracking-[0.14em] text-[#6B6863] mb-1">Display Font</div>
+          <div class="font-serif font-bold text-[20px] text-[#F3F1ED]">Playfair Display</div>
+        </div>
+        <div class="p-4 bg-[#111114] border border-[#242429] rounded">
+          <div class="uppercase tracking-[0.14em] text-[#6B6863] mb-1">UI &amp; Body Font</div>
+          <div class="font-sans font-semibold text-[20px] text-[#F3F1ED]">Inter</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 01. COLOR SYSTEM (FIGMA VARIABLES)                                  -->
+    <!-- =================================================================== -->
+    <section id="sec-colors" class="space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#242429] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF4D79] block mb-1.5">01 / Foundations</span>
+          <h2 class="font-serif font-bold text-[36px] sm:text-[44px] leading-none">Color <span class="italic font-normal text-[#A19E98]">Palette</span></h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">Click any token swatch to copy HEX</span>
+      </div>
+
+      <!-- Surface & Ink Tokens -->
+      <div class="space-y-4">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A19E98]">Neutrals — Surfaces &amp; Ink</div>
+        <div id="neutral-swatches" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4"></div>
+      </div>
+
+      <!-- Brand & Semantic Accents -->
+      <div class="space-y-4 pt-2">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A19E98]">Accents — Format Differentiation &amp; States</div>
+        <div id="accent-swatches" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 02. TYPOGRAPHY SYSTEM (PLAYFAIR DISPLAY + INTER ONLY)               -->
+    <!-- =================================================================== -->
+    <section id="sec-type" class="space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#242429] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF4D79] block mb-1.5">02 / Typography</span>
+          <h2 class="font-serif font-bold text-[36px] sm:text-[44px] leading-none">Playfair Display &amp; <span class="italic font-normal text-[#FF4D79]">Inter</span></h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">2-Font Editorial Hierarchy · Click Row to Copy Spec</span>
+      </div>
+
+      <!-- Two Font Specimen Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="p-7 bg-[#111114] border border-[#242429] rounded-md space-y-4">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
+            <span class="text-[#FF4D79] font-semibold">Editorial Serif</span>
+            <span class="text-[#6B6863]">Weights: 400 · 600 · 700 · Italic</span>
+          </div>
+          <div class="font-serif font-bold text-[58px] leading-none text-[#F3F1ED]">
+            Aa <span class="italic font-normal text-[#FF4D79]">Bb</span>
+          </div>
+          <div class="font-serif text-[22px] text-[#A19E98]">Playfair Display</div>
+          <p class="text-[13px] leading-relaxed text-[#6B6863]">
+            Used exclusively for masthead wordmark, hero headlines, section titles, pull quotes, numbered chapter titles, and editorial card headings. Italic weight creates emotional contrast on accents (<span class="font-serif italic text-[#FF4D79]">fragments.</span>, <span class="font-serif italic text-[#FF4D79]">Top Five</span>).
+          </p>
+        </div>
+
+        <div class="p-7 bg-[#111114] border border-[#242429] rounded-md space-y-4">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
+            <span class="text-[#38BDF8] font-semibold">Functional Sans</span>
+            <span class="text-[#6B6863]">Weights: 300 · 400 · 500 · 600</span>
+          </div>
+          <div class="font-sans font-semibold text-[58px] leading-none text-[#F3F1ED]">
+            Aa <span class="font-light text-[#38BDF8]">Bb</span>
+          </div>
+          <div class="font-sans font-medium text-[22px] text-[#A19E98]">Inter</div>
+          <p class="text-[13px] leading-relaxed text-[#6B6863]">
+            Used for all long-form reading paragraphs, navigation links, buttons, badges, metadata timestamps, coordinates, table of contents, and form inputs. Keeps dense editorial layouts ultra-legible on dark obsidian surfaces.
+          </p>
+        </div>
+      </div>
+
+      <!-- Exact Figma Text Styles Table -->
+      <div class="bg-[#111114] border border-[#242429] rounded-md overflow-hidden">
+        <div class="px-6 py-3.5 border-b border-[#242429] bg-[#17171C] grid grid-cols-12 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B6863]">
+          <div class="col-span-5 sm:col-span-5">Sample &amp; Figma Style Name</div>
+          <div class="col-span-3 sm:col-span-2">Font</div>
+          <div class="col-span-4 sm:col-span-3">Size / Line-Height / Track</div>
+          <div class="hidden sm:block sm:col-span-2 text-right">Usage</div>
+        </div>
+        <div id="type-scale-list" class="divide-y divide-[#242429]"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03. GRID, SPACING & RADIUS                                          -->
+    <!-- =================================================================== -->
+    <section id="sec-grid" class="space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#242429] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF4D79] block mb-1.5">03 / Layout &amp; Rhythm</span>
+          <h2 class="font-serif font-bold text-[36px] sm:text-[44px] leading-none">Grid, Spacing &amp; <span class="italic font-normal text-[#A19E98]">Radius</span></h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">8px Base Unit · 1440px Desktop Artboard</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Grid System Specs -->
+        <div class="lg:col-span-7 bg-[#111114] border border-[#242429] rounded-md p-6 space-y-5">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF4D79]">Layout Grids (Figma Auto-Layout)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[12px]">
+            <div class="p-4 bg-[#09090B] border border-[#242429] rounded space-y-1.5">
+              <div class="text-[#F3F1ED] font-semibold">Home &amp; Article</div>
+              <div class="text-[#A19E98]">1440px Frame</div>
+              <div class="text-[#6B6863]">12 Columns · 24px Gutter</div>
+              <div class="text-[#6B6863]">64px Outer Margin</div>
+            </div>
+            <div class="p-4 bg-[#09090B] border border-[#FF4D79]/40 rounded space-y-1.5">
+              <div class="text-[#FF4D79] font-semibold">Long-Read Custom</div>
+              <div class="text-[#A19E98]">1440px Frame</div>
+              <div class="text-[#6B6863]">16 Columns · 16px Gutter</div>
+              <div class="text-[#6B6863]">48px Margin · φ 38/62 Split</div>
+            </div>
+            <div class="p-4 bg-[#09090B] border border-[#242429] rounded space-y-1.5">
+              <div class="text-[#38BDF8] font-semibold">Mobile Responsive</div>
+              <div class="text-[#A19E98]">390px Frame</div>
+              <div class="text-[#6B6863]">4 Columns · 16px Gutter</div>
+              <div class="text-[#6B6863]">20px Outer Margin</div>
+            </div>
+          </div>
+
+          <!-- Visual 12-Col Bar -->
+          <div class="grid grid-cols-12 gap-2 pt-2">
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+            <div class="h-10 bg-[#FF4D79]/15 border border-[#FF4D79]/30 rounded-sm"></div>
+          </div>
+        </div>
+
+        <!-- Spacing Scale & Radii -->
+        <div class="lg:col-span-5 bg-[#111114] border border-[#242429] rounded-md p-6 space-y-5">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">Spacing Scale &amp; Corner Radius</div>
+          <div class="space-y-2.5 text-[11px]">
+            <div class="flex items-center gap-3"><span class="w-12 text-[#6B6863]">4px</span><div class="h-2.5 w-1 bg-[#FF4D79]"></div><span class="text-[#A19E98]">xs · Tight icon/badge gap</span></div>
+            <div class="flex items-center gap-3"><span class="w-12 text-[#6B6863]">8px</span><div class="h-2.5 w-2 bg-[#FF4D79]"></div><span class="text-[#A19E98]">sm · Inline meta spacing</span></div>
+            <div class="flex items-center gap-3"><span class="w-12 text-[#6B6863]">16px</span><div class="h-2.5 w-4 bg-[#FF4D79]"></div><span class="text-[#A19E98]">md · Card padding / gutter</span></div>
+            <div class="flex items-center gap-3"><span class="w-12 text-[#6B6863]">24px</span><div class="h-2.5 w-6 bg-[#FF4D79]"></div><span class="text-[#A19E98]">lg · Paragraph / grid gap</span></div>
+            <div class="flex items-center gap-3"><span class="w-12 text-[#6B6863]">48px</span><div class="h-2.5 w-12 bg-[#FF4D79]"></div><span class="text-[#A19E98]">xl · Component group break</span></div>
+            <div class="flex items-center gap-3"><span class="w-12 text-[#6B6863]">96px</span><div class="h-2.5 w-24 bg-[#FF4D79]"></div><span class="text-[#A19E98]">2xl · Editorial section rhythm</span></div>
+          </div>
+
+          <div class="pt-4 border-t border-[#242429] grid grid-cols-3 gap-3 text-[11px] text-center">
+            <div class="p-2.5 bg-[#09090B] border border-[#242429] rounded-none">
+              <div class="text-[#F3F1ED] font-medium">0px</div>
+              <div class="text-[#6B6863] text-[10px]">Editorial Plates</div>
+            </div>
+            <div class="p-2.5 bg-[#09090B] border border-[#242429] rounded">
+              <div class="text-[#F3F1ED] font-medium">4px</div>
+              <div class="text-[#6B6863] text-[10px]">Inputs &amp; Tags</div>
+            </div>
+            <div class="p-2.5 bg-[#09090B] border border-[#242429] rounded-full">
+              <div class="text-[#F3F1ED] font-medium">999px</div>
+              <div class="text-[#6B6863] text-[10px]">Pills &amp; Dial</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 04. FIGMA COMPONENT LIBRARY (MATCHING YOUR SCREENSHOTS)             -->
+    <!-- =================================================================== -->
+    <section id="sec-components" class="space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#242429] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C49BFF] block mb-1.5">04 / Reusable Components (❖)</span>
+          <h2 class="font-serif font-bold text-[36px] sm:text-[44px] leading-none">Core <span class="italic font-normal text-[#C49BFF]">Component Kit</span></h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">Interactive States Matching Your Figma File</span>
+      </div>
+
+      <!-- Row A: Global Navbar + Buttons & Badges -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Global Navigation Bar -->
+        <div class="lg:col-span-7 figma-box p-6 space-y-4">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Navigation / Top Header (Home &amp; Article)</div>
+          <div class="bg-[#09090B] border border-[#242429] px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="leading-none">
+              <div class="font-serif font-bold text-[19px] tracking-[0.04em] text-[#F3F1ED]">BOMNAL</div>
+              <div class="text-[8px] uppercase tracking-[0.16em] text-[#6B6863] mt-0.5">SEOUL CULTURE JOURNAL</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 text-[11px] text-[#A19E98]">
+              <span class="text-[#FF4D79] font-medium">Home</span>
+              <span class="hover:text-[#F3F1ED] cursor-pointer">Daily</span>
+              <span class="hover:text-[#F3F1ED] cursor-pointer">Longreads</span>
+              <span class="hover:text-[#F3F1ED] cursor-pointer">This Week</span>
+              <span class="hover:text-[#F3F1ED] cursor-pointer">Our Authors</span>
+            </div>
+            <button type="button" class="px-4 py-1.5 rounded-full border border-[#FF4D79]/70 text-[#F3F1ED] hover:bg-[#FF4D79] hover:text-[#09090B] text-[11px] font-medium transition-colors">
+              Subscribe →
+            </button>
+          </div>
+          <p class="text-[12px] text-[#6B6863]">Height: 72px · Sticky backdrop-blur · 1px bottom hairline `#242429`.</p>
+        </div>
+
+        <!-- Buttons & Badges -->
+        <div class="lg:col-span-5 figma-box p-6 space-y-5">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Atoms / Buttons &amp; Format Badges</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="px-5 py-2 rounded-full bg-[#FF4D79] hover:bg-[#ff658b] text-[#09090B] text-[12px] font-semibold transition-colors">
+              Subscribe →
+            </button>
+            <button type="button" class="px-5 py-2 rounded-full border border-[#FF4D79]/70 text-[#F3F1ED] hover:bg-[#FF4D79] hover:text-[#09090B] text-[12px] font-medium transition-colors">
+              Subscribe →
+            </button>
+            <button type="button" class="px-4 py-2 bg-[#F3F1ED] hover:bg-[#FF4D79] text-[#09090B] text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors">
+              Open Feature →
+            </button>
+            <button type="button" class="w-8 h-8 border border-[#242429] hover:border-[#FF4D79] text-[#A19E98] hover:text-[#FF4D79] text-[11px]">◄</button>
+            <button type="button" class="w-8 h-8 border border-[#242429] hover:border-[#FF4D79] text-[#A19E98] hover:text-[#FF4D79] text-[11px]">►</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <span class="px-2.5 py-1 bg-[#38BDF8] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.12em] rounded-sm">● Daily Dispatch</span>
+            <span class="px-2.5 py-1 bg-[#FF4D79] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.12em] rounded-sm">★ Monthly Long-Read</span>
+            <span class="px-2.5 py-1 border border-[#242429] text-[#A19E98] text-[10px] uppercase tracking-[0.12em] rounded-sm">Architecture · 3 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row B: Editorial Rotary Dial + Dual-Reality X-Ray Curtain -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Editorial Rotary Dial Component -->
+        <div class="lg:col-span-5 figma-box p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Hero / Editorial Rotary Dial (6 States)</div>
+            <button id="ds-dial-step" type="button" class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#38BDF8] hover:underline">Rotate +60° →</button>
+          </div>
+
+          <div class="bg-[#09090B] border border-[#242429] rounded p-6 flex flex-col items-center justify-center gap-4">
+            <div class="relative w-[220px] h-[220px] flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-[#F3F1ED]/15"></div>
+              <div class="absolute inset-6 rounded-full border border-dashed border-[#F3F1ED]/12"></div>
+              <div class="w-24 h-24 rounded-full border border-[#38BDF8]/40 bg-[#111114] flex flex-col items-center justify-center">
+                <span id="ds-dial-num" class="font-serif italic font-bold text-[30px] leading-none text-[#38BDF8]">01</span>
+                <span id="ds-dial-tag" class="text-[8px] uppercase tracking-[0.14em] text-[#A19E98] mt-1">State 01</span>
+              </div>
+              <div id="ds-dial-ring" class="absolute inset-0"></div>
+            </div>
+            <div id="ds-dial-title" class="font-serif font-semibold text-[18px] text-center text-[#F3F1ED]">
+              Neon &amp; Tradition: Modern Seoul
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual-Reality X-Ray Curtain (1447 x 698 Compare Component) -->
+        <div class="lg:col-span-7 figma-box p-6 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Long-Read / Dual-Reality X-Ray Curtain (Split · Neon · Hanok)</div>
+            <span id="ds-xray-pct" class="text-[11px] font-medium text-[#FF4D79]">50% / 50%</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="relative w-full h-[230px] overflow-hidden border border-[#242429] bg-[#09090B] select-none">
+              <!-- Right Layer: Neon -->
+              <img src="https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1000&q=80" alt="Neon Seoul" class="absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-l from-[#09090B]/80 via-transparent to-transparent"></div>
+              <div class="absolute right-5 bottom-5 text-right">
+                <div class="text-[9px] uppercase tracking-[0.16em] text-[#38BDF8]">Reality B</div>
+                <div class="font-serif italic font-bold text-[22px] text-[#FF4D79]">Midnight Tempo</div>
+              </div>
+
+              <!-- Left Layer: Hanok (Clipped) -->
+              <div id="ds-xray-left" class="absolute inset-0" style="clip-path: inset(0 50% 0 0);">
+                <img src="https://images.unsplash.com/photo-1583167617240-1b4d8e5f9f27?auto=format&fit=crop&w=1000&q=80" alt="Hanok Bukchon" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-r from-[#09090B]/85 via-transparent to-transparent"></div>
+                <div class="absolute left-5 bottom-5">
+                  <div class="text-[9px] uppercase tracking-[0.16em] text-[#A19E98]">Reality A</div>
+                  <div class="font-serif font-bold text-[22px] text-[#F3F1ED]">Emptiness &amp; Pine</div>
+                </div>
+              </div>
+
+              <!-- Pink Razor Line -->
+              <div id="ds-xray-line" class="absolute top-0 bottom-0 w-[2px] bg-[#FF4D79] shadow-[0_0_16px_#FF4D79] pointer-events-none" style="left: 50%;"></div>
+            </div>
+
+            <div class="flex items-center gap-3 text-[11px] text-[#A19E98]">
+              <span>Hanok</span>
+              <input id="ds-xray-slider" type="range" min="5" max="95" value="50" class="flex-1 accent-[#FF4D79] cursor-pointer" />
+              <span class="text-[#FF4D79]">Neon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row C: Weekly Top Five (Component 15) + Author Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Weekly Top Five Inline Photo Aperture -->
+        <div class="lg:col-span-8 figma-box p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Home / Weekly Top Five — Inline Aperture Hover (Component 15)</div>
+            <span class="text-[10px] uppercase tracking-[0.12em] text-[#6B6863]">Hover Row to Preview State</span>
+          </div>
+
+          <div class="bg-[#09090B] border border-[#242429] divide-y divide-[#242429]">
+            <div class="aperture-row is-active px-5 py-4 flex items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="font-serif italic text-[14px] text-[#FF4D79] w-6">01</span>
+                <div class="font-serif text-[22px] sm:text-[26px] leading-tight text-[#F3F1ED]">
+                  Neon &amp; Tradition:
+                  <span class="aperture-img border border-[#FF4D79]/60">
+                    <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=300&q=80" alt="" class="w-full h-full object-cover" />
+                  </span>
+                  <span class="italic text-[#A19E98]">Visual Language of Seoul</span>
+                </div>
+              </div>
+              <span class="text-[10px] uppercase tracking-[0.14em] text-[#FF4D79] shrink-0 hidden sm:inline">42.8K</span>
+            </div>
+
+            <div class="aperture-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="font-serif italic text-[14px] text-[#6B6863] w-6">02</span>
+                <div class="font-serif text-[22px] sm:text-[26px] leading-tight text-[#F3F1ED]">
+                  Neo-Hanok Spatial
+                  <span class="aperture-img border border-[#38BDF8]/60">
+                    <img src="https://images.unsplash.com/photo-1583167617240-1b4d8e5f9f27?auto=format&fit=crop&w=300&q=80" alt="" class="w-full h-full object-cover" />
+                  </span>
+                  <span class="italic text-[#A19E98]">Dynamics in Bukchon</span>
+                </div>
+              </div>
+              <span class="text-[10px] uppercase tracking-[0.14em] text-[#38BDF8] shrink-0 hidden sm:inline">29.4K</span>
+            </div>
+
+            <div class="aperture-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="font-serif italic text-[14px] text-[#6B6863] w-6">03</span>
+                <div class="font-serif text-[22px] sm:text-[26px] leading-tight text-[#F3F1ED]">
+                  The Asymmetry of
+                  <span class="aperture-img border border-[#FF4D79]/60">
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=300&q=80" alt="" class="w-full h-full object-cover" />
+                  </span>
+                  <span class="italic text-[#A19E98]">Joseon Moon Jars</span>
+                </div>
+              </div>
+              <span class="text-[10px] uppercase tracking-[0.14em] text-[#FF4D79] shrink-0 hidden sm:inline">24.1K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Author Card Component -->
+        <div class="lg:col-span-4 figma-box p-6 space-y-4">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Home / Featured Author Card</div>
+          <div class="group bg-[#09090B] border border-[#242429] hover:border-[#FF4D79] p-4 transition-colors space-y-3">
+            <div class="overflow-hidden bg-[#17171C] h-[155px]">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80"
+                alt="Seo-Yeon Park"
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">Architectural Photographer</div>
+            <div class="font-serif font-bold text-[22px] leading-none text-[#F3F1ED]">Seo-Yeon Park</div>
+            <p class="text-[12px] leading-relaxed text-[#6B6863]">Documents Bukchon Neo-Hanok renovations and twilight light studies across Seoul.</p>
+            <div class="pt-2 border-t border-[#242429] flex justify-between text-[10px] uppercase tracking-[0.12em]">
+              <span class="text-[#6B6863]">@seoyeon.lens</span>
+              <span class="text-[#FF4D79]">Filter Stories →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row D: Article Components (Pull Quote, Newsletter & Footer Lockup) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 figma-box p-6 space-y-4">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Article / Editorial Pull Quote</div>
+          <blockquote class="bg-[#09090B] border-y border-[#242429] py-6 px-5 space-y-2.5">
+            <p class="font-serif italic text-[24px] leading-[1.3] text-[#F3F1ED]">
+              “Architecture need not block the season; it can frame the petal as it falls.”
+            </p>
+            <footer class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF4D79]">
+              BOMNAL ARCHIVE · BUKCHON
+            </footer>
+          </blockquote>
+        </div>
+
+        <div class="lg:col-span-7 figma-box p-6 space-y-5">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C49BFF]">❖ Global / Newsletter &amp; Footer Sign-Off</div>
+          <div class="bg-[#09090B] border border-[#242429] p-5 space-y-4">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-[#FF4D79] mb-1">Weekly Dispatch</div>
+              <div class="font-serif font-bold text-[26px] leading-tight text-[#F3F1ED]">A little Korea. A slower Sunday.</div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="email" placeholder="your@email.com" class="flex-1 bg-[#17171C] border border-[#242429] focus:border-[#FF4D79] focus:outline-none px-4 py-2.5 text-[13px] text-[#F3F1ED] rounded-sm" />
+              <button type="button" class="px-6 py-2.5 bg-[#FF4D79] hover:bg-[#ff658b] text-[#09090B] text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm transition-colors">
+                Subscribe →
+              </button>
+            </div>
+            <div class="pt-4 border-t border-[#242429] flex flex-wrap items-center justify-between gap-4">
+              <span class="font-serif font-bold text-[18px] text-[#F3F1ED]">BOMNAL</span>
+              <span class="font-serif italic text-[14px] text-[#A19E98] border-b border-[#FF4D79]/70 pb-0.5">
+                Keep looking. There’s always another story.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 05. PAGE ARCHITECTURE MAP (HOME / ARTICLE / LONG-READ)              -->
+    <!-- =================================================================== -->
+    <section id="sec-pages" class="space-y-8 pb-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#242429] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF4D79] block mb-1.5">05 / System Application</span>
+          <h2 class="font-serif font-bold text-[36px] sm:text-[44px] leading-none">Three-Page <span class="italic font-normal text-[#FF4D79]">Architecture</span></h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">How One System Powers Template &amp; Experimental Layouts</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-3">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">Page 01 · Home Page</div>
+          <h3 class="font-serif font-bold text-[26px] text-[#F3F1ED]">Editorial Hub</h3>
+          <ul class="text-[13px] text-[#A19E98] space-y-1.5 leading-relaxed">
+            <li>• Global Navbar + 360° Rotary Editorial Dial</li>
+            <li>• Featured Daily Highlight + Floating Callout</li>
+            <li>• Weekly Top Five (Inline Photo Aperture)</li>
+            <li>• Featured Authors 4-Col Grid + Sunday Dispatch</li>
+          </ul>
+        </div>
+
+        <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-3">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A19E98]">Page 02 · Standard Article</div>
+          <h3 class="font-serif font-bold text-[26px] text-[#F3F1ED]">Template Story</h3>
+          <ul class="text-[13px] text-[#A19E98] space-y-1.5 leading-relaxed">
+            <li>• Structured 12-Col Header, Meta &amp; Hero Plate</li>
+            <li>• Left Sticky TOC (`01 / 02 / 03`) + 68ch Inter Body</li>
+            <li>• Playfair Italic Pull Quotes &amp; Hairline Dividers</li>
+            <li>• Interactive Neighborhood Matrix (`BUKCHON–IKSEON`)</li>
+          </ul>
+        </div>
+
+        <div class="p-6 bg-[#111114] border border-[#FF4D79]/40 rounded-md space-y-3">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF4D79]">Page 03 · Exclusive Long-Read</div>
+          <h3 class="font-serif font-bold text-[26px] text-[#F3F1ED]">Experimental Folio</h3>
+          <ul class="text-[13px] text-[#A19E98] space-y-1.5 leading-relaxed">
+            <li>• Shattered Spread (`SEOUL, fragments.`) on 16-Col Grid</li>
+            <li>• Diagonal Staircase Essay &amp; Ghosted Watermark (`여백`)</li>
+            <li>• Dual-Reality X-Ray Curtain (`Hanok ↔ Neon`)</li>
+            <li>• Floating Marginalia Plates &amp; Light Table Collage</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[100] bg-[#17171C] border border-[#FF4D79] text-[#F3F1ED] text-[11px] font-medium uppercase tracking-[0.14em] px-4 py-2.5 rounded opacity-0 translate-y-2 pointer-events-none transition-all duration-200">
+    Copied
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 1600);
+      }
+
+      function copyVal(val, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied: ' + (label || val));
+        } catch (e) {
+          showToast(val);
+        }
+      }
+
+      // 1. Render Color Swatches
+      const neutrals = [
+        { token: 'bg/obsidian', hex: '#09090B', role: 'Primary Canvas' },
+        { token: 'bg/elevated', hex: '#111114', role: 'Section Surface' },
+        { token: 'bg/card', hex: '#17171C', role: 'Cards & Inputs' },
+        { token: 'border/hairline', hex: '#242429', role: '1px Dividers' },
+        { token: 'ink/porcelain', hex: '#F3F1ED', role: 'Primary Text' },
+        { token: 'ink/secondary', hex: '#A19E98', role: 'Body & Subhead' },
+        { token: 'ink/muted', hex: '#6B6863', role: 'Meta & Captions' },
+      ];
+
+      const accents = [
+        { token: 'accent/blossom', hex: '#FF4D79', role: 'Brand · Long-Read · Primary CTA' },
+        { token: 'accent/blossom-soft', hex: 'rgba(255,77,121,0.16)', role: 'Badge Fill · Active Tint' },
+        { token: 'accent/alley-cyan', hex: '#38BDF8', role: 'Daily Dispatch · Dial Active' },
+        { token: 'accent/cyan-soft', hex: 'rgba(56,189,248,0.16)', role: 'Daily Hover · Telemetry Tint' },
+      ];
+
+      document.getElementById('neutral-swatches').innerHTML = neutrals.map((c) => `
+        <button type="button" data-copy="${c.hex}" class="copy-btn group bg-[#111114] border border-[#242429] hover:border-[#FF4D79] rounded overflow-hidden text-left transition-colors">
+          <div class="h-16 w-full border-b border-[#242429]" style="background:${c.hex};"></div>
+          <div class="p-3 space-y-0.5">
+            <div class="text-[12px] font-semibold text-[#F3F1ED] group-hover:text-[#FF4D79]">${c.hex}</div>
+            <div class="text-[11px] text-[#A19E98]">${c.token}</div>
+            <div class="text-[10px] text-[#6B6863]">${c.role}</div>
+          </div>
+        </button>
+      `).join('');
+
+      document.getElementById('accent-swatches').innerHTML = accents.map((c) => `
+        <button type="button" data-copy="${c.hex}" class="copy-btn group bg-[#111114] border border-[#242429] hover:border-[#FF4D79] rounded overflow-hidden text-left transition-colors flex items-center gap-3.5 p-3">
+          <div class="w-12 h-12 rounded-sm border border-[#242429] shrink-0" style="background:${c.hex};"></div>
+          <div class="min-w-0">
+            <div class="text-[12px] font-semibold text-[#F3F1ED] group-hover:text-[#FF4D79] truncate">${c.hex}</div>
+            <div class="text-[11px] text-[#A19E98]">${c.token}</div>
+            <div class="text-[10px] text-[#6B6863] truncate">${c.role}</div>
+          </div>
+        </button>
+      `).join('');
+
+      // 2. Render Typography Scale (Strictly Playfair Display + Inter)
+      const typeScale = [
+        { name: 'Display / Hero Fragment', font: 'Playfair Display', spec: '88px / 0.88 / -0.02em', usage: 'Long-Read Hero', cls: 'font-serif font-bold text-[34px] leading-none', sample: 'SEOUL, fragments.' },
+        { name: 'Heading / H1 Page Title', font: 'Playfair Display', spec: '56px / 1.02 / -0.02em', usage: 'Home & Article H1', cls: 'font-serif font-bold text-[28px] leading-tight', sample: 'Neon & Tradition' },
+        { name: 'Heading / H2 Section', font: 'Playfair Display', spec: '36px / 1.08 / -0.01em', usage: 'Section Headers', cls: 'font-serif font-bold text-[22px] leading-tight', sample: 'Weekly Top Five' },
+        { name: 'Editorial / Pull Quote', font: 'Playfair Display', spec: '28px / 1.30 / 0em · Italic', usage: 'Article & Long-Read', cls: 'font-serif italic text-[20px] leading-snug text-[#FF4D79]', sample: '“Frame the petal as it falls.”' },
+        { name: 'Heading / H3 Card', font: 'Playfair Display', spec: '24px / 1.15 / 0em', usage: 'Cards & Chapters', cls: 'font-serif font-semibold text-[18px]', sample: '01 / The open courtyard' },
+        { name: 'Body / Editorial Copy', font: 'Inter Light (300)', spec: '16px / 1.78 / 0em', usage: 'Article Paragraphs', cls: 'font-sans font-light text-[15px] text-[#A19E98]', sample: 'Where centuries-old pine joinery meets contemporary glass.' },
+        { name: 'UI / Navigation & Button', font: 'Inter Medium (500)', spec: '13px / 1.20 / 0.02em', usage: 'Nav & CTAs', cls: 'font-sans font-medium text-[13px]', sample: 'Subscribe → · Open Feature' },
+        { name: 'Label / Kicker & Meta', font: 'Inter SemiBold (600)', spec: '10px / 1.20 / +0.18em · UPPER', usage: 'Badges & Dates', cls: 'font-sans font-semibold text-[10px] uppercase tracking-[0.18em] text-[#38BDF8]', sample: 'DAILY DISPATCH · 08:30 AM · 3 MIN' },
+      ];
+
+      document.getElementById('type-scale-list').innerHTML = typeScale.map((t) => `
+        <button type="button" data-copy="${t.name} | ${t.font} | ${t.spec}" class="copy-btn w-full px-6 py-4 grid grid-cols-12 items-center gap-3 text-left hover:bg-[#17171C] transition-colors">
+          <div class="col-span-5 sm:col-span-5 min-w-0">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#6B6863] mb-1">${t.name}</div>
+            <div class="${t.cls} truncate">${t.sample}</div>
+          </div>
+          <div class="col-span-3 sm:col-span-2 text-[12px] text-[#F3F1ED]">${t.font}</div>
+          <div class="col-span-4 sm:col-span-3 text-[11px] text-[#A19E98]">${t.spec}</div>
+          <div class="hidden sm:block sm:col-span-2 text-right text-[11px] text-[#6B6863]">${t.usage}</div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.copy-btn').forEach((b) => {
+        b.addEventListener('click', () => copyVal(b.getAttribute('data-copy')));
+      });
+
+      // 3. Interactive Mini Rotary Dial Component
+      const dialItems = [
+        { num: '01', title: 'Neon & Tradition: Modern Seoul', type: 'daily' },
+        { num: '02', title: 'Neo-Hanok Spatial Dynamics', type: 'daily' },
+        { num: '03', title: 'Seongsu Vinyl & Tea Labs', type: 'daily' },
+        { num: '04', title: 'Asymmetry of Joseon Moon Jars', type: 'long' },
+        { num: '05', title: 'Yeouido Cherry Blossom Drift', type: 'daily' },
+        { num: '06', title: 'Mulberry Paper Hanji Outerwear', type: 'daily' },
+      ];
+      const dsRing = document.getElementById('ds-dial-ring');
+      let dialIdx = 0;
+
+      function renderDsDial() {
+        dsRing.innerHTML = dialItems.map((it, i) => {
+          const rad = (i * 60 - 90) * (Math.PI / 180);
+          const x = 50 + 48 * Math.cos(rad);
+          const y = 50 + 48 * Math.sin(rad);
+          return `
+            <button type="button" data-di="${i}" class="absolute -translate-x-1/2 -translate-y-1/2" style="left:${x}%; top:${y}%;">
+              <span class="ds-node-label flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border transition-all">${it.num}</span>
+            </button>
+          `;
+        }).join('');
+
+        dsRing.querySelectorAll('[data-di]').forEach((btn) => {
+          btn.addEventListener('click', () => setDsDial(parseInt(btn.getAttribute('data-di'), 10)));
+        });
+        setDsDial(0);
+      }
+
+      function setDsDial(idx) {
+        dialIdx = (idx + dialItems.length) % dialItems.length;
+        const rot = -dialIdx * 60;
+        const cur = dialItems[dialIdx];
+        dsRing.style.transform = `rotate(${rot}deg)`;
+        dsRing.querySelectorAll('[data-di]').forEach((btn, i) => {
+          const lbl = btn.querySelector('.ds-node-label');
+          const active = i === dialIdx;
+          const isLong = dialItems[i].type === 'long';
+          lbl.style.transform = `rotate(${-rot}deg) scale(${active ? 1.15 : 1})`;
+          if (active) {
+            lbl.className = isLong
+              ? 'ds-node-label flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#F3F1ED] bg-[#FF4D79] text-[#09090B]'
+              : 'ds-node-label flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#F3F1ED] bg-[#38BDF8] text-[#09090B]';
+          } else {
+            lbl.className = isLong
+              ? 'ds-node-label flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#FF4D79] bg-[#09090B] text-[#FF4D79]'
+              : 'ds-node-label flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#38BDF8] bg-[#09090B] text-[#38BDF8]';
+          }
+        });
+        document.getElementById('ds-dial-num').textContent = cur.num;
+        document.getElementById('ds-dial-tag').textContent = 'State ' + cur.num;
+        document.getElementById('ds-dial-title').textContent = cur.title;
+      }
+
+      document.getElementById('ds-dial-step').addEventListener('click', () => setDsDial(dialIdx + 1));
+      renderDsDial();
+
+      // 4. Interactive Dual-Reality X-Ray Curtain
+      const xSlider = document.getElementById('ds-xray-slider');
+      const xLeft = document.getElementById('ds-xray-left');
+      const xLine = document.getElementById('ds-xray-line');
+      const xPct = document.getElementById('ds-xray-pct');
+      xSlider.addEventListener('input', () => {
+        const v = parseInt(xSlider.value, 10);
+        xLeft.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+        xLine.style.left = v + '%';
+        xPct.textContent = `${v}% / ${100 - v}%`;
+      });
+
+      // 5. Interactive Weekly Top Five Aperture Rows
+      document.querySelectorAll('.aperture-row').forEach((row) => {
+        row.addEventListener('mouseenter', () => {
+          document.querySelectorAll('.aperture-row').forEach((r) => r.classList.remove('is-active'));
+          row.classList.add('is-active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
